@@ -954,4 +954,4 @@ const canonicalPreviousPick=pick;pick=function(i){let n=current();if(!n?.lastOrd
 resolve=function(){let w=state.lastOrderChoice||'solo';beginFinalEnding(finalEndingKey(w,state.score[w]??20,khOpen()),w);};
 const canonicalRender=render;render=function(){if(state?.done&&state.musicEnding==='solo'&&!replayMode)unlock('solo');return canonicalRender();};
 const canonicalReplay=replayEnding;replayEnding=function(k){if(k!=='solo'||!unlocked[k])return canonicalReplay(k);replayReturn=state;replayMode=true;state={phase:'main',p:scenes.length,m:main.length-1,score:Object.fromEntries(names.map(n=>[n,30])),queue:[],history:[],bg:'게임장',playerName:endingRecords[k]?.playerName||'VIP',done:false};$('modal').hidden=true;$('vn').hidden=false;$('log').hidden=true;$('dialog').hidden=false;last='';beginFinalEnding('solo','solo');};
-</script></html>
+</script><style id="modal-layer-fix">#modal:not([hidden]){position:absolute!important;inset:0!important;z-index:1000!important;background:#100a13!important;overflow-y:auto;isolation:isolate;pointer-events:auto}#modal[hidden]{display:none!important}</style></html>
