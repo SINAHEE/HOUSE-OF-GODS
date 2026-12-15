@@ -40,7 +40,7 @@ endings['아누비스JB']=['영원한 체크아웃 — 질투',...endings['아�
 endings['콘수1']=['달빛 아래의 금기','신과 인간의 사랑은 금지되어 있다.','걸리면 저도 큰일 나는데요. 그래도… {PLAYER}, 제 손 잡아 줄래요?','달은 두 사람의 비밀을 지켜 주었다.'];
 endings['콘수2']=['방송은 계속됩니다','콘수가 방송 화면을 보여 주었다.','사실 오늘 방송 중이었어요. 신 셋을 이겨 먹는 그 깡, 진짜 마음에 들었거든요.','다음 방송에도 나와 줄래요? 아니, 그냥 내일도 만나고 싶어요.','방송이 끝나도 두 사람의 이야기는 계속되었다.'];
 endings['콘수3']=['시청자 1명','여섯 번의 결말을 지켜본 콘수가 웃었다.','세트, 바스테트, 아누비스. 전부 봤잖아요. 이번엔 제가 좋아요?','그럼 감당해 봐요. 이제 방송은 저만 볼 거니까.','LIVE · 시청자 1명. 방송 종료 버튼은 사라졌다.'];
-const oldCurrent=current; current=function(){let n=oldCurrent();if(n?.special&&khOpen())return {...n,opts:[...n.opts,{w:kh,t:n.special===1?'딜러의 장난':'카메라 밖의 비밀',d:25}]};return n;};
+const oldCurrent=current; current=function(){let n=oldCurrent();if(n?.special&&!n.opts.some(o=>o.w===kh))return {...n,opts:[...n.opts,{w:kh,t:n.special===1?'딜러의 장난':'카메라 밖의 비밀',d:25}]};return n;};
 const oldStart=start;start=function(r){oldStart(r);if(state?.score&&state.score[kh]===undefined)state.score[kh]=20;};
 const oldResolve=resolve;resolve=function(){if(khOpen()&&(state.score[kh]||0)>=80){state.queue=[{w:kh,t:'오늘 밤 마지막으로 하나만 물어볼게요. 저랑 뭘 하고 싶어요?',opts:[{t:'아무도 모르게 함께 있고 싶어요.',khEnd:1},{t:'이번에는 당신만 선택할게요.',khEnd:3}]}];render();return;}oldResolve();};
 const oldPick=pick;pick=function(i){let n=current(),o=n.opts[i];if(o.khEnd){let k=kh+o.khEnd,arr=endings[k];snapshot();record(n);state.ending=true;state.musicEnding=k;state.title=arr[0];state.chapter='SECRET END · '+arr[0];unlock(k);state.queue=[{player:true,t:o.t},...arr.slice(1).map((t,j)=>({w:j===0||j===arr.length-2?'':kh,t,cg:kh+'_엔딩'+o.khEnd}))];render();return;}oldPick(i);};
